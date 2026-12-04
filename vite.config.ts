@@ -51,7 +51,8 @@ export default defineConfig({
 
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/swordgame-5\.onrender\.com\/api/,
+            urlPattern:
+              /^https:\/\/swordgame-5\.onrender\.com\/api\/(?!call\/events(?:\?|$))/,
             handler: "NetworkFirst",
             options: {
               cacheName: "api-cache",

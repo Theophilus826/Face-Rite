@@ -69,6 +69,50 @@ import AdminTaskSharePage from "./component/AdminTaskSharePage";
 import AdminUsersPanel from "./component/AdminUsersPanel";
 import CallListener from "./component/CallListener";
 import signalListener from "./features/callSignalListener";
+// football route
+import Dashboard from "./foot/Dashboard";
+import Tournaments from "./foot/Tournaments";
+import CreateTournament from "./foot/CreateTournament";
+import PublicHome from "./foot/pages/PublicHome";
+import PublicTournament from "./foot/pages/PublicTournament";
+// import ResourcePage from "./foot/pages/ResourcePage";
+import StaffRoles from "./foot/StaffRoles";
+import FootLayout from "./foot/FootLayout";
+import TournamentCommittee from "./foot/TournamentCommittee";
+
+import TournamentSettings from "./foot/pages/Settings";
+import Users from "./foot/pages/Users";
+import Reports from "./foot/pages/Reports";
+import ActivityLogs from "./foot/pages/ActivityLogs";
+import Settings from "./foot/pages/Settings";
+import Teams from "./foot/pages/Teams";
+import Matches from "./foot/pages/Matches";
+import Payments from "./foot/pages/Payments";
+
+// Tournament Director workspace
+import ProtectedDirectorRoute from "./director/ProtectedDirectorRoute";
+import DirectorLayout from "./director/layouts/DirectorLayout";
+import DirectorDashboard from "./director/DirectorDashboard";
+import DirectorTournaments from "./director/MyTournaments";
+import TournamentOverview from "./director/TournamentOverview";
+import DirectorTeams from "./director/DirectorTeams";
+import TeamRegistrationReview from "./director/TeamRegistrationReview";
+import DirectorFixtures from "./director/DirectorFixtures";
+import DirectorFinance from "./director/DirectorFinance";
+import TournamentReport from "./director/TournamentReport";
+import TournamentResults from "./director/TournamentResults";
+import DirectorAppointmentPage from "./director/DirectorAppointmentPage";
+import DirectorDashboardEntry from "./director/DirectorDashboardEntry";
+import TournamentTeams from "./director/TournamentTeams";
+import MatchesManagement from "./director/MatchesManagement";
+// import DirectorMatches from "../director/DirectorMatches";
+// import DirectorResults from "../director/DirectorResults";
+import DirectorCommittee from "./director/DirectorCommittee";
+// import DirectorFinance from "../director/DirectorFinance";
+// import DirectorReports from "../director/DirectorReports";
+// import DirectorSettings from "../director/DirectorSettings";
+
+import TeamRoutes from "./routes/TeamRoutes";
 // Lazy
 const HostGame = lazy(() => import("./component/HostGame"));
 
@@ -109,6 +153,20 @@ function PostCommentsWrapper() {
       comments={[]}
       onNewComment={(c: CommentType) => console.log("New comment:", c)}
     />
+  );
+}
+
+function DirectorComingSoon({ title }: { title: string }) {
+  return (
+    <div className="rounded-2xl border border-slate-800 bg-slate-900 p-10 text-center">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-400">
+        Director Workspace
+      </p>
+      <h2 className="mt-4 text-2xl font-bold text-white">{title}</h2>
+      <p className="mt-3 text-sm text-slate-400">
+        This section is ready for the next implementation step.
+      </p>
+    </div>
   );
 }
 
@@ -200,7 +258,10 @@ function AppContent() {
   const hideLayout =
     isGame ||
     location.pathname.startsWith("/chat") ||
-    location.pathname.startsWith("/group");
+    location.pathname.startsWith("/group") ||
+    location.pathname.startsWith("/director")||
+  location.pathname.startsWith("/team");
+
 
   if (isGame) {
     return (
@@ -258,6 +319,128 @@ function AppContent() {
           <Route path="/TaskDetails/:id" element={<TaskDetails />} />
           <Route path="/ShareTasks" element={<ShareTasks />} />
           <Route path="/call" element={<CallPage />} />
+
+          {/* Public football routes */}
+
+          {/* Public */}
+          <Route path="/public" element={<PublicHome />} />
+          <Route path="/tournaments/:id" element={<PublicTournament />} />
+
+          {/* Super Admin */}
+          <Route path="/footadmin" element={<FootLayout />}>
+            <Route index element={<Dashboard />} />
+
+            <Route path="staff" element={<StaffRoles />} />
+
+            <Route path="tournaments" element={<Tournaments />} />
+            <Route path="tournaments/new" element={<CreateTournament />} />
+
+            {/* <Route path="tournaments/:id" element={<TournamentDetails />} /> */}
+
+            <Route
+              path="tournaments/:id/committee"
+              element={<TournamentCommittee />}
+            />
+
+            <Route
+              path="tournaments/:id/settings"
+              element={<TournamentSettings />}
+            />
+
+            <Route path="teams" element={<Teams />} />
+            <Route path="matches" element={<Matches />} />
+            <Route path="payments" element={<Payments />} />
+
+            <Route path="users" element={<Users />} />
+            <Route path="reports" element={<Reports />} />
+            <Route path="activity-logs" element={<ActivityLogs />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
+
+          {/* Tournament Director Workspace */}
+
+          <Route element={<ProtectedDirectorRoute />}>
+            <Route path="/director" element={<DirectorLayout />}>
+              {/* Default director page */}
+              <Route index element={<DirectorDashboardEntry />} />
+
+              {/* General director pages */}
+              <Route path="dashboard" element={<DirectorDashboard />} />
+              <Route path="appointment" element={<DirectorAppointmentPage />} />
+              <Route path="tournaments" element={<DirectorTournaments />} />
+              <Route path="teams" element={<DirectorTeams />} />
+              <Route
+                path="team-registrations"
+                element={<TeamRegistrationReview />}
+              />
+
+              <Route
+                path="fixtures"
+                element={<DirectorFixtures />}
+              />
+              <Route
+                path="results"
+                element={<DirectorComingSoon title="Results" />}
+              />
+              <Route
+                path="/director/committee"
+                element={<DirectorCommittee />}
+              />
+
+              <Route
+                path="finance"
+                element={<DirectorFinance />}
+              />
+              <Route
+                path="reports"
+                element={<DirectorComingSoon title="Reports" />}
+              />
+
+              {/* Tournament-specific pages */}
+              <Route path="tournaments/:id" element={<TournamentOverview />} />
+
+              <Route
+                path="tournaments/:id/teams"
+                element={<TournamentTeams />}
+              />
+
+              <Route
+                path="tournaments/:id/matches"
+                element={<MatchesManagement />}
+              />
+
+              <Route
+                path="tournaments/:id/fixtures"
+                element={<MatchesManagement />}
+              />
+
+              <Route
+                path="tournaments/:id/results"
+                element={<TournamentResults />}
+              />
+
+              <Route
+                path="tournaments/:id/committee"
+                element={<TournamentCommittee />}
+              />
+
+              <Route
+                path="tournaments/:id/finance"
+                element={<DirectorFinance />}
+              />
+
+              <Route
+                path="tournaments/:id/reports"
+                element={<TournamentReport />}
+              />
+            </Route>
+          </Route>
+
+          {/* Team Pages */}
+
+          {/* Separate Team Portal */}
+          <Route path="/team/*" element={<TeamRoutes />} />
+
 
           {/* Admin */}
           <Route path="/admin" element={<AdminRoute />}>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+
 import { toast } from "react-toastify";
 
 import {
@@ -11,7 +11,7 @@ import {
   FaBell,
   FaDownload,
 } from "react-icons/fa";
-
+import API from "../features/Api";
 import Welcome from "../pages/Welcome";
 
 
@@ -27,8 +27,7 @@ function Navbar() {
   const eventSourceRef = useRef(null);
   const knownIdsRef = useRef(new Set());
 
-  const API_BASE =
-    process.env.REACT_APP_API_URL || "https://swordgame-5.onrender.com";
+  const API_BASE = API.defaults.baseURL.replace(/\/+$/, "");
 
   const authToken = user?.token || token;
 
@@ -46,7 +45,7 @@ FETCH NOTIFICATIONS
     if (!authToken) return;
 
     try {
-      const response = await axios.get(`${API_BASE}/api/notifications`, {
+      const response = await API.get("/notifications", {
         headers: {
           Authorization: `Bearer ${authToken}`,
         },
@@ -77,9 +76,9 @@ INITIAL LOAD + SSE
       eventSourceRef.current.close();
     }
 
-    const source = new EventSource(
-      `${API_BASE}/api/notifications/stream?token=${authToken}`,
-    );
+    const streamUrl = new URL(`${API_BASE}/notifications/stream`);
+    streamUrl.searchParams.set("token", authToken);
+    const source = new EventSource(streamUrl.toString());
 
     eventSourceRef.current = source;
 
@@ -169,15 +168,7 @@ MARK NOTIFICATION AS READ
 
   const markAsRead = async (notificationId) => {
     try {
-      await axios.put(
-        `${API_BASE}/api/notifications/${notificationId}/read`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-          },
-        },
-      );
+      await API.put(`/notifications/${notificationId}/read`);
 
       setNotifications((previous) =>
         previous.map((notification) =>

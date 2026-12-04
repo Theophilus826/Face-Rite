@@ -2,6 +2,15 @@
 import axios from "axios";
 
 // ===============================
+// API BASE URL
+// ===============================
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5000/api"
+    : "https://swordgame-5.onrender.com/api");
+
+// ===============================
 // HELPERS
 // ===============================
 export const getStoredUser = () => {
@@ -16,9 +25,7 @@ export const getStoredUser = () => {
 // AXIOS INSTANCE
 // ===============================
 export const API = axios.create({
-  baseURL:
-    import.meta.env.VITE_API_URL ||
-    "https://swordgame-5.onrender.com/api",
+  baseURL: API_BASE_URL,
   withCredentials: true,
 });
 
@@ -35,7 +42,7 @@ API.interceptors.request.use(
 
     if (import.meta.env.DEV) {
       console.log(
-        "➡️ Request:",
+        "➡️ API Request:",
         `${config.baseURL}${config.url}`
       );
     }
@@ -68,6 +75,9 @@ API.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+
+
 
 // ===============================
 // POST HELPERS
@@ -122,117 +132,7 @@ export const fetchPosts = async () => {
   return res.data.posts || [];
 };
 
-// ===============================
-// WALLET / DEPOSIT HELPERS
-// ===============================
 
-// Generate virtual deposit account
-export const generateDepositAccount = async (data) => {
-  const res = await API.post(
-    "/wallet/deposit-account",
-    data
-  );
-
-  return res.data;
-};
-
-// Get wallet balance
-export const getWalletBalance = async () => {
-  const res = await API.get("/wallet/balance");
-  return res.data;
-};
-
-// Get deposit history
-export const getDepositHistory = async () => {
-  const res = await API.get("/wallet/deposit-history");
-  return res.data;
-};
-
-// Verify existing bank deposit
-export const verifyDeposit = async (reference) => {
-  if (!reference?.trim()) {
-    throw new Error("Deposit reference is required");
-  }
-
-  const res = await API.post(
-    "/wallet/verify-deposit",
-    { reference }
-  );
-
-  return res.data;
-};
-
-// ===============================
-// PAYSTACK LIVE WALLET FUNDING
-// Conversion: ₦1 = 1 coin
-// ===============================
-
-// Initialize Paystack wallet funding
-export const initializeWalletFunding = async (amount) => {
-  if (
-    !Number.isSafeInteger(amount) ||
-    amount < 100
-  ) {
-    throw new Error(
-      "Enter a whole naira amount of at least ₦100"
-    );
-  }
-
-  const res = await API.post(
-    "/wallet/paystack/fund",
-    { amount }
-  );
-
-  const payment = res.data;
-
-  if (
-    !payment.success ||
-    !payment.authorizationUrl ||
-    !payment.reference
-  ) {
-    throw new Error(
-      "Unable to initialize Paystack payment"
-    );
-  }
-
-  return payment;
-};
-
-// Redirect user to Paystack checkout
-export const fundWalletWithPaystack = async (amount) => {
-  const payment = await initializeWalletFunding(amount);
-
-  window.location.assign(payment.authorizationUrl);
-};
-
-// Verify payment after checkout
-export const verifyWalletFunding = async (reference) => {
-  if (
-    typeof reference !== "string" ||
-    !reference.trim()
-  ) {
-    throw new Error(
-      "Paystack payment reference is required"
-    );
-  }
-
-  const res = await API.post(
-    "/wallet/paystack/verify",
-    { reference }
-  );
-
-  return res.data;
-};
-
-// Get Paystack funding history
-// Requires GET /wallet/paystack/history on your backend.
-export const getPaystackFundingHistory = async () => {
-  const res = await API.get(
-    "/wallet/paystack/history"
-  );
-
-  return res.data;
-};
 
 // ===============================
 // CALL HELPERS

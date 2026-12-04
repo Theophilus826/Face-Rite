@@ -1,5 +1,11 @@
 import callService from "./callService";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:5000/api"
+    : "https://swordgame-5.onrender.com/api");
+
 class CallSignalListener {
   constructor() {
     this.eventSource = null;
@@ -10,11 +16,18 @@ class CallSignalListener {
 
     const token = localStorage.getItem("token");
 
-    const url = `https://swordgame-5.onrender.com/api/call/events?token=${token}`;
+    if (!token) {
+      console.warn("Call SSE connection skipped: no authentication token.");
+      return;
+    }
 
-    console.log("Connecting SSE:", url);
+    const url = new URL(
+      `${API_BASE_URL.replace(/\/+$/, "")}/call/events`
+    );
+    url.searchParams.set("token", token);
 
-    this.eventSource = new EventSource(url);
+    console.log("Connecting to call event stream.");
+    this.eventSource = new EventSource(url.toString());
 
     this.eventSource.onopen = () => {
       console.log("✅ Call SSE connected");

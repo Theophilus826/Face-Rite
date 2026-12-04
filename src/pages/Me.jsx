@@ -1,13 +1,9 @@
-import {
-  Sparkles,
-  LogOut,
-  UserCircle2,
-  ShieldCheck,
-} from "lucide-react";
+import { Sparkles, LogOut, UserCircle2, ShieldCheck } from "lucide-react";
 
 import { useDispatch } from "react-redux";
 import { logout, reset } from "../features/AuthSlice";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import CoinBalanceCard from "../component/CoinBalanceCard";
 import AboutPage from "./AboutPage";
@@ -39,26 +35,35 @@ export default function Me() {
 
           <div className="relative flex items-center gap-4">
             {/* AVATAR */}
-            <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-xl">
+            <div
+              onClick={() => navigate("/director")}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  navigate("/director");
+                }
+              }}
+              className="w-20 h-20 rounded-3xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-xl cursor-pointer"
+            >
               <UserCircle2 size={42} className="text-white" />
             </div>
 
             {/* TEXT */}
             <div>
               <div className="flex items-center gap-2">
-                <Sparkles
-                  size={18}
-                  className="text-yellow-400"
-                />
+                <Sparkles size={18} className="text-yellow-400" />
 
-                <h1 className="text-2xl font-bold">
-                  AI Hub
-                </h1>
+                <Link
+                  to="/footadmin"
+                  className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity"
+                >
+                  <Sparkles size={18} className="text-yellow-400" />
+                  <h1 className="text-2xl font-bold">AI Hub</h1>
+                </Link>
               </div>
 
-              <p className="text-gray-400 mt-1">
-                Your gaming & AI universe
-              </p>
+              <p className="text-gray-400 mt-1">Your gaming & AI universe</p>
 
               <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
                 <ShieldCheck size={14} />
@@ -95,14 +100,9 @@ export default function Me() {
               active:scale-95
             "
           >
-            <LogOut
-              size={20}
-              className="group-hover:rotate-12 transition"
-            />
+            <LogOut size={20} className="group-hover:rotate-12 transition" />
 
-            <span className="font-semibold text-lg">
-              Logout
-            </span>
+            <span className="font-semibold text-lg">Logout</span>
           </button>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
-import axios from "axios";
+import API from "../features/Api";
 import { Link } from "react-router-dom";
 import { FaTrash } from "react-icons/fa";
 
@@ -16,8 +16,7 @@ export default function Notifications() {
   const eventSourceRef = useRef(null);
   
 
-  const API_BASE =
-    process.env.REACT_APP_API_URL || "https://swordgame-5.onrender.com";
+  const API_BASE = API.defaults.baseURL.replace(/\/+$/, "");
 
   const authToken = user?.token || token;
 
@@ -29,7 +28,7 @@ export default function Notifications() {
     try {
       if (!silent) setLoading(true);
 
-      const res = await axios.get(`${API_BASE}/api/notifications`, {
+      const res = await API.get("/notifications", {
         headers: { Authorization: `Bearer ${authToken}` },
       });
 
@@ -69,9 +68,9 @@ export default function Notifications() {
       eventSourceRef.current.close();
     }
 
-    const es = new EventSource(
-      `${API_BASE}/api/notifications/stream`
-    );
+    const streamUrl = new URL(`${API_BASE}/notifications/stream`);
+    streamUrl.searchParams.set("token", authToken);
+    const es = new EventSource(streamUrl.toString());
 
     eventSourceRef.current = es;
 
@@ -145,8 +144,8 @@ export default function Notifications() {
   const handleSelectNotification = async (notif) => {
     if (!notif.read) {
       try {
-        await axios.put(
-          `${API_BASE}/api/notifications/${notif._id}/read`,
+        await API.put(
+          `/notifications/${notif._id}/read`,
           {},
           {
             headers: { Authorization: `Bearer ${authToken}` },
@@ -168,7 +167,7 @@ export default function Notifications() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`${API_BASE}/api/notifications/${id}`, {
+      await API.delete(`/notifications/${id}`, {
         headers: { Authorization: `Bearer ${authToken}` },
       });
 

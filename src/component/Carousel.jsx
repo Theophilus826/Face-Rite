@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import API from "../features/Api";
 
-const API_BASE = "https://swordgame-5.onrender.com";
 
 export default function Carousel() {
   const [slides, setSlides] = useState([]);
@@ -13,13 +13,9 @@ export default function Carousel() {
   useEffect(() => {
     const loadSlides = async () => {
       try {
-        const res = await fetch(`${API_BASE}/api/admin/carousel/slides`);
+        const res = await API.get("/admin/carousel/slides");
 
-        if (!res.ok) throw new Error("Failed to load slides");
-
-        const data = await res.json();
-
-        setSlides(data?.slides || []);
+        setSlides(res.data?.slides || []);
       } catch (err) {
         console.error("Error loading slides:", err);
         setSlides([]);

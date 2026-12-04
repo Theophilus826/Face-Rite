@@ -6,6 +6,7 @@ import { AdMob } from "@capacitor-community/admob";
 
 import App from "./App.tsx";
 import { store } from "./app/store";
+import "./index.css"; 
 
 const initializeAdMob = async () => {
 

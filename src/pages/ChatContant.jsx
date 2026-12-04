@@ -5,6 +5,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { Search, Users, Plus, Coins, UserPlus } from "lucide-react";
 import { ArrowLeft } from "lucide-react";
 import { API } from "../features/Api";
+import { userService } from "../services/userService";
 
 function ChatContant() {
   const navigate = useNavigate();
@@ -153,11 +154,11 @@ function ChatContant() {
 
   const handleSearch = async (q) => {
     try {
-      const res = await API.get(`/users/search?q=${encodeURIComponent(q)}`);
+      const users = await userService.searchRegisteredUsers(q);
 
       const me = JSON.parse(localStorage.getItem("user") || "{}");
 
-      setSearchUsers((res.data.users || []).filter((u) => u._id !== me._id));
+      setSearchUsers(users.filter((u) => u._id !== me._id));
     } catch (err) {
       console.error(err);
     }
