@@ -120,6 +120,50 @@ export interface TeamDashboardActivity {
   createdAt: string;
 }
 
+export interface TeamFixture {
+  _id: string;
+  matchNumber: number;
+  round: string;
+  scheduledAt?: string | null;
+  completedAt?: string | null;
+  venue?: string;
+  durationMinutes?: number;
+  status: string;
+  homeScore?: number;
+  awayScore?: number;
+  tournament?: {
+    _id: string;
+    name: string;
+  };
+  homeTeam?: {
+    _id: string;
+    teamName: string;
+    teamLogo?: string;
+    team: string;
+    registeredPlayers: TeamMatchdayPlayer[];
+  } | string;
+  awayTeam?: {
+    _id: string;
+    teamName: string;
+    teamLogo?: string;
+    team: string;
+    registeredPlayers: TeamMatchdayPlayer[];
+  } | string;
+  lineups?: {
+    team: string;
+    player: TeamMatchdayPlayer | string;
+  }[];
+}
+
+export interface TeamMatchdayPlayer {
+  _id: string;
+  fullName: string;
+  jerseyNumber?: number | null;
+  position?: string;
+  registrationStatus?: string;
+  photo?: string;
+}
+
 export interface TeamDashboard {
   team: Team;
   stats: TeamDashboardStats;
@@ -190,6 +234,81 @@ function extractTeams(response: any): Team[] {
 // ========================================
 
 export const teamService = {
+  getFixtures: async (teamId: string): Promise<TeamFixture[]> => {
+    const response = await API.get(`/teams/${teamId}/fixtures`);
+
+    if (!response.data?.success) {
+      throw new Error(
+        response.data?.message || "Failed to fetch team fixtures"
+      );
+    }
+
+    return Array.isArray(response.data.fixtures)
+      ? response.data.fixtures
+      : [];
+  },
+
+  updateMatchdaySquad: async (
+    teamId: string,
+    matchId: string,
+    playerIds: string[]
+  ) => {
+    const response = await API.put(
+      `/teams/${teamId}/matches/${matchId}/squad`,
+      { playerIds }
+    );
+
+    if (!response.data?.success) {
+      throw new Error(
+        response.data?.message || "Failed to save matchday squad"
+      );
+    }
+
+    return response.data;
+  },
+
+  getTeamById: async (teamId: string): Promise<Team> => {
+    const response = await API.get(`/teams/${teamId}`);
+
+    if (!response.data?.success || !response.data?.team) {
+      throw new Error(
+        response.data?.message || "Failed to fetch team profile"
+      );
+    }
+
+    return response.data.team as Team;
+  },
+
+  updateTeam: async (
+    teamId: string,
+    data: Partial<TeamRegistrationInput>,
+    logoFile?: File | null
+  ): Promise<Team> => {
+    let response;
+
+    if (logoFile) {
+      const formData = new FormData();
+      Object.entries(data).forEach(([key, value]) => {
+        if (key === "logo") return;
+        if (value !== undefined && value !== null) {
+          formData.append(key, String(value));
+        }
+      });
+      formData.append("logo", logoFile);
+      response = await API.put(`/teams/${teamId}`, formData);
+    } else {
+      response = await API.put(`/teams/${teamId}`, data);
+    }
+
+    if (!response.data?.success || !response.data?.team) {
+      throw new Error(
+        response.data?.message || "Failed to update team profile"
+      );
+    }
+
+    return response.data.team as Team;
+  },
+
   registerTeam: async (
     data: TeamRegistrationInput,
     logoFile?: File | null

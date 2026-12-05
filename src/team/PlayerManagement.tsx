@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Users,
   UserPlus,
@@ -248,10 +249,15 @@ export default function PlayerManagement() {
             Player transfers
           </h2>
           <p className="mt-2 text-sm text-slate-500">
-            Your transfer service is ready to connect here. The transfer
-            response structure and destination-team selection still need
-            to be matched to your backend.
+            Request player moves and review the status of transfer requests.
           </p>
+          <Link
+            to="/team/transfers"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          >
+            <ArrowLeftRight size={17} />
+            Open Transfer Page
+          </Link>
         </div>
       )}
 

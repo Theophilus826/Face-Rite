@@ -7,7 +7,13 @@ import TeamDashboard from "../team/TeamDashboard";
 import PlayerManagement from "../team/PlayerManagement";
 import TeamRegistration from "../team/TeamRegistration";
 import TeamCompetitions from "../team/TeamCompetitions";
+import PlayerTransfers from "../team/PlayerTransfers";
+import TeamProfile from "../team/TeamProfile";
+import TeamFixtures from "../team/TeamFixtures";
+import TeamStaff from "../team/TeamStaff";
+import MatchdaySquad from "../team/MatchdaySquad";
 import { TeamProvider } from "../team/TeamContext";
+
 
 export default function TeamRoutes() {
   return (
@@ -30,6 +36,26 @@ export default function TeamRoutes() {
             />
 
             <Route
+              path="profile"
+              element={<TeamProfile />}
+            />
+
+            <Route
+              path="fixtures"
+              element={<TeamFixtures />}
+            />
+
+            <Route
+              path="staff"
+              element={<TeamStaff />}
+            />
+
+            <Route
+              path="matchday"
+              element={<MatchdaySquad />}
+            />
+
+            <Route
               path="register"
               element={<TeamRegistration />}
             />
@@ -38,6 +64,11 @@ export default function TeamRoutes() {
             <Route
               path="players"
               element={<PlayerManagement />}
+            />
+
+            <Route
+              path="transfers"
+              element={<PlayerTransfers />}
             />
 
             <Route

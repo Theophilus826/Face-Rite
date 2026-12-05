@@ -17,13 +17,15 @@ export interface PlayerTransfer {
 }
 
 export const playerTransferService = {
+  prefix: "/transfer/player",
+
   requestTransfer: async (data: {
     playerId: string;
     toTeamId: string;
     reason?: string;
   }) => {
     const response = await API.post(
-      "/transfers/request",
+      "/transfer/player/request",
       data
     );
 
@@ -32,7 +34,7 @@ export const playerTransferService = {
 
   getDirectorTransfers: async (status?: string) => {
     const response = await API.get(
-      "/transfers/director",
+      "/transfer/player/director",
       { params: { status } }
     );
 
@@ -41,7 +43,7 @@ export const playerTransferService = {
 
   getTeamTransfers: async (teamId: string) => {
     const response = await API.get(
-      `/transfers/team/${teamId}`
+      `/transfer/player/team/${teamId}`
     );
 
     return response.data;
@@ -52,7 +54,7 @@ export const playerTransferService = {
     reason?: string
   ) => {
     const response = await API.patch(
-      `/transfers/${transferId}/approve`,
+      `/transfer/player/${transferId}/approve`,
       { reason }
     );
 
@@ -64,7 +66,7 @@ export const playerTransferService = {
     reason: string
   ) => {
     const response = await API.patch(
-      `/transfers/${transferId}/reject`,
+      `/transfer/player/${transferId}/reject`,
       { reason }
     );
 
@@ -73,7 +75,7 @@ export const playerTransferService = {
 
   cancelTransfer: async (transferId: string) => {
     const response = await API.patch(
-      `/transfers/${transferId}/cancel`
+      `/transfer/player/${transferId}/cancel`
     );
 
     return response.data;
@@ -83,7 +85,7 @@ export const playerTransferService = {
     playerId: string
   ) => {
     const response = await API.get(
-      `/transfers/player/${playerId}/history`
+      `/transfer/player/player/${playerId}/history`
     );
 
     return response.data;
