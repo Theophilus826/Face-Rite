@@ -1,3 +1,4 @@
+
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
@@ -7,7 +8,6 @@
     "module": "ESNext",
     "types": ["vite/client"],
     "skipLibCheck": true,
-    
 
     /* Bundler mode */
     "moduleResolution": "bundler",
@@ -18,6 +18,7 @@
     "jsx": "react-jsx",
     "allowJs": true,
     "checkJs": false,
+
     /* Linting */
     "strict": false,
     "noUnusedLocals": true,
@@ -26,5 +27,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/save/test.tsx"]
 }

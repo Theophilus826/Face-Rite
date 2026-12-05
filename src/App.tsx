@@ -73,8 +73,6 @@ import signalListener from "./features/callSignalListener";
 import Dashboard from "./foot/Dashboard";
 import Tournaments from "./foot/Tournaments";
 import CreateTournament from "./foot/CreateTournament";
-import PublicHome from "./foot/pages/PublicHome";
-import PublicTournament from "./foot/pages/PublicTournament";
 // import ResourcePage from "./foot/pages/ResourcePage";
 import StaffRoles from "./foot/StaffRoles";
 import FootLayout from "./foot/FootLayout";
@@ -323,9 +321,7 @@ function AppContent() {
           {/* Public football routes */}
 
           {/* Public */}
-          <Route path="/public" element={<PublicHome />} />
-          <Route path="/tournaments/:id" element={<PublicTournament />} />
-
+    
           {/* Super Admin */}
           <Route path="/footadmin" element={<FootLayout />}>
             <Route index element={<Dashboard />} />

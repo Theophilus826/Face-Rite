@@ -30,6 +30,7 @@ interface TeamInfo {
 
 interface PersonInfo {
   _id?: string;
+  id?: string;
   name?: string;
   email?: string;
 }
