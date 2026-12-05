@@ -6,7 +6,6 @@ import {
   Clock,
   MapPin,
   RefreshCw,
-  Shield,
   Users,
 } from "lucide-react";
 
